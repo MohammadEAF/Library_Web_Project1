@@ -1,0 +1,100 @@
+﻿@model LIBRARY_Web_Project.Models.User
+
+<style>
+    .container {
+        max-width: 500px;
+        margin: 20px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    h2 {
+        color: black;
+        margin-bottom: 15px;
+    }
+
+    .message {
+        color: gray;
+        margin-bottom: 30px;
+    }
+
+    .button {
+        display: block;
+        width: 220px;
+        margin: 15px auto;
+        padding: 12px;
+        text-decoration: none;
+        color: white;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .blue {
+        background-color: blue;
+    }
+
+    .green {
+        background-color: green;
+    }
+
+    .orange {
+        background-color: orange;
+    }
+
+    .purple {
+        background-color: purple;
+    }
+
+    .red {
+        background-color: red;
+    }
+
+    .button:hover {
+        opacity: 0.9;
+    }
+
+    img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container">
+
+    <img src="https://cdn.imgbin.com/12/19/9/library-cartoon-library-icon-with-book-Bu8wmRYy.jpg" alt="Library">
+
+    <h2>Welcome @Model.Name</h2>
+
+    <p class="message">
+        Select one of the options below.
+    </p>
+
+    <a asp-controller="Book" asp-action="BookList"
+       class="button blue">
+        View Books
+    </a>
+
+    <a asp-controller="Borrow" asp-action="MyBorrows"
+       class="button green">
+        Borrowed Books
+    </a>
+
+    <a asp-controller="Account" asp-action="Details"
+       class="button purple">
+        User Details
+    </a>
+
+    <a asp-controller="Account" asp-action="ChangePassword"
+       class="button orange">
+        Change Password
+    </a>
+
+    <a asp-controller="Account" asp-action="Logout"
+       class="button red">
+        Logout
+    </a>
+
+</div>

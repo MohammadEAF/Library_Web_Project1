@@ -1,0 +1,94 @@
+﻿<style>
+    .container {
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    h2 {
+        color: black;
+        margin-bottom: 15px;
+    }
+
+    .instruction {
+        color: gray;
+        margin-bottom: 25px;
+        font-size: 15px;
+    }
+
+    label {
+        display: block;
+        text-align: left;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid gray;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background-color: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        input[type="submit"]:hover {
+            opacity: 0.9;
+        }
+
+    .message {
+        color: red;
+        margin-top: 15px;
+    }
+
+    img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container">
+
+    <img src="https://cdn.imgbin.com/12/19/9/library-cartoon-library-icon-with-book-Bu8wmRYy.jpg" alt="Library">
+
+    <h2>Sign Up</h2>
+
+    <p class="instruction">
+        Please enter your information to create an account.
+    </p>
+
+    <form method="post">
+
+        <label>Name</label>
+        <input type="text" name="Name" />
+
+        <label>Email</label>
+        <input type="email" name="Email" />
+
+        <label>Password</label>
+        <input type="password" name="Password" />
+
+        <input type="submit" value="Sign Up" />
+
+    </form>
+
+    <p class="message">@ViewBag.Message</p>
+
+</div>

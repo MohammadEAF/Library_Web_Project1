@@ -1,0 +1,163 @@
+﻿@model List<LIBRARY_Web_Project.Models.Borrow>
+
+<style>
+    .container {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        color: black;
+        margin-bottom: 25px;
+    }
+
+    .message {
+        text-align: center;
+        color: red;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: navy;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid lightgray;
+    }
+
+    tr:hover {
+        background-color: whitesmoke;
+    }
+
+    .borrowed {
+        color: blue;
+        font-weight: bold;
+    }
+
+    .returned {
+        color: green;
+        font-weight: bold;
+    }
+
+    .return-button {
+        background-color: orange;
+        color: white;
+        padding: 8px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+        .return-button:hover {
+            opacity: 0.9;
+        }
+
+    .books-button {
+        display: block;
+        width: 180px;
+        margin: 30px auto 15px;
+        padding: 12px;
+        background-color: green;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .profile-button {
+        display: block;
+        width: 180px;
+        margin: 15px auto 0;
+        padding: 12px;
+        background-color: blue;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+        .books-button:hover,
+        .profile-button:hover {
+            opacity: 0.9;
+        }
+</style>
+
+<div class="container">
+
+    <h2>My Borrowed Books</h2>
+
+    @if (ViewBag.Message != null)
+    {
+        <p class="message">@ViewBag.Message</p>
+    }
+
+    <table>
+
+        <tr>
+            <th>Book Title</th>
+            <th>Borrow Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Book.Title</td>
+
+                <td>@item.BorrowDate</td>
+
+                <td>
+                    @if (item.IsReturned)
+                    {
+                        <span class="returned">Returned</span>
+                    }
+                    else
+                    {
+                        <span class="borrowed">Borrowed</span>
+                    }
+                </td>
+
+                <td>
+                    @if (!item.IsReturned)
+                    {
+                        <a asp-controller="Borrow"
+                           asp-action="ReturnBook"
+                           asp-route-id="@item.Id"
+                           class="return-button">
+                            Return
+                        </a>
+                    }
+                </td>
+
+            </tr>
+        }
+
+    </table>
+
+    <a asp-controller="Book"
+       asp-action="BookList"
+       class="books-button">
+        Go to Books
+    </a>
+
+    <a asp-controller="Account"
+       asp-action="Profile"
+       class="profile-button">
+        Back to Profile
+    </a>
+
+</div>
