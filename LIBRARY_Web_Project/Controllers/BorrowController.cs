@@ -20,7 +20,6 @@ namespace LIBRARY_Web_Project.Controllers
             if (userId == null)
                 return View("Login");
 
-            // 1) CHECK: هل المستخدم استعاره مسبقاً؟
             var userBorrowed = _context.Borrows
                 .FirstOrDefault(b =>
                     b.UserId == userId &&
@@ -37,7 +36,6 @@ namespace LIBRARY_Web_Project.Controllers
                     .ToList());
             }
 
-            // 2) CHECK: هل الكتاب معار لشخص آخر؟
             var exist = _context.Borrows
                 .FirstOrDefault(b => b.BookId == id && !b.IsReturned);
 
@@ -47,7 +45,6 @@ namespace LIBRARY_Web_Project.Controllers
                 return View("BookList", _context.Books.ToList());
             }
 
-            // 3) ADD BORROW (فقط إذا كل الشروط OK)
             _context.Borrows.Add(new Borrow
             {
                 UserId = userId.Value,

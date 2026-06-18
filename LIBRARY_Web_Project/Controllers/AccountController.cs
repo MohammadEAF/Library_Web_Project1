@@ -12,7 +12,7 @@ namespace LIBRARY_Web_Project.Controllers
             _context = context;
         }
 
-        // Sign Up Page
+        
         public IActionResult SignUp()
         {
             return View();
@@ -22,7 +22,7 @@ namespace LIBRARY_Web_Project.Controllers
         public IActionResult SignUp(User user)
         {
             var exist = _context.Users
-                                       .FirstOrDefault(u => u.Email == user.Email);
+                                .FirstOrDefault(u => u.Email == user.Email);
 
             if (exist != null)
             {
@@ -39,7 +39,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View("Profile", user);
         }
 
-        // Login Page
+        
         public IActionResult Login()
         {
             return View();
@@ -64,7 +64,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View();
         }
 
-        // Profile Page
+        
         public IActionResult Profile()
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
@@ -85,7 +85,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View(user);
         }
 
-        // Change Password Page
+        
         public IActionResult ChangePassword()
         {
             return View();
@@ -119,7 +119,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View();
         }
 
-        // User Details
+        
         public IActionResult Details()
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
@@ -135,7 +135,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View(user);
         }
 
-        // Logout
+        
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();

@@ -5,14 +5,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMemoryCache();
 
 builder.Services.AddSession();
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<LibraryContextDb>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("LibraryContextDb")));
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

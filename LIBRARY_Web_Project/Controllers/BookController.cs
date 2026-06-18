@@ -13,15 +13,17 @@ namespace LIBRARY_Web_Project.Controllers
             _context = context;
         }
 
+        
         public IActionResult BookList()
         {
             var books = _context.Books
-    .Where(b => !_context.Borrows.Any(br => br.BookId == b.Id && !br.IsReturned))
-    .ToList();
+                .Where(b => !_context.Borrows.Any(br => br.BookId == b.Id && !br.IsReturned))
+                .ToList();
 
             return View(books);
         }
 
+        
         public IActionResult SearchByTitle(string title)
         {
             var borrowedBookIds = _context.Borrows
@@ -36,6 +38,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View("BookList", books);
         }
 
+        
         public IActionResult SearchByAuthor(string author)
         {
             var borrowedBookIds = _context.Borrows
