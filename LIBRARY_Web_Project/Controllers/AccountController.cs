@@ -1,6 +1,8 @@
 ﻿using LIBRARY_Web_Project.Models;
 using Microsoft.AspNetCore.Mvc;
 
+
+ 
 namespace LIBRARY_Web_Project.Controllers
 {
     public class AccountController : Controller
@@ -12,7 +14,7 @@ namespace LIBRARY_Web_Project.Controllers
             _context = context;
         }
 
-        
+
         public IActionResult SignUp()
         {
             return View();
@@ -39,7 +41,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View("Profile", user);
         }
 
-        
+
         public IActionResult Login()
         {
             return View();
@@ -64,7 +66,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View();
         }
 
-        
+
         public IActionResult Profile()
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
@@ -72,7 +74,7 @@ namespace LIBRARY_Web_Project.Controllers
             if (userId == null)
             {
                 ViewBag.Message = "Please Login First";
-                return View("Login");
+                return RedirectToAction("Login", "Account");
             }
 
             var user = _context.Users.FirstOrDefault(u => u.Id == userId);
@@ -85,7 +87,7 @@ namespace LIBRARY_Web_Project.Controllers
             return View(user);
         }
 
-        
+
         public IActionResult ChangePassword()
         {
             return View();
@@ -99,7 +101,7 @@ namespace LIBRARY_Web_Project.Controllers
             if (userId == null)
             {
                 ViewBag.Message = "Please Login First";
-                return View("Login");
+                return RedirectToAction("Login", "Account");
             }
 
             var user = _context.Users.FirstOrDefault(u => u.Id == userId);
@@ -119,13 +121,13 @@ namespace LIBRARY_Web_Project.Controllers
             return View();
         }
 
-        
+
         public IActionResult Details()
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
 
             if (userId == null)
-                return View("Login");
+                return RedirectToAction("Login", "Account");
 
             var user = _context.Users.FirstOrDefault(u => u.Id == userId);
 
@@ -135,12 +137,12 @@ namespace LIBRARY_Web_Project.Controllers
             return View(user);
         }
 
-        
+        [HttpPost]
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();
 
-            return View("~/Views/Home/Index.cshtml");
+            return RedirectToAction("Index", "Home");
         }
     }
 }

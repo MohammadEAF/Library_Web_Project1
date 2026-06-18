@@ -1,13 +1,10 @@
-﻿
-
-<style>
+﻿<style>
     .container {
         max-width: 500px;
         margin: 50px auto;
         padding: 30px;
         background-color: white;
         border-radius: 10px;
-        
         text-align: center;
     }
 
@@ -40,14 +37,6 @@
         background-color: green;
     }
 
-    .orange {
-        background-color: orange;
-    }
-
-    .red {
-        background-color: red;
-    }
-
     .button:hover {
         opacity: 0.9;
     }
@@ -65,16 +54,14 @@
 
     <h2 class="title">Welcome to the Library</h2>
 
-    
-        <p class="message">Please login to use the library</p>
+    <p class="message">Please login to use the library</p>
 
-        <a href="/Account/Login" class="button blue">
-            Login
-        </a>
+    <a asp-controller="Account" asp-action="Login" class="button blue">
+        Login
+    </a>
 
-        <a href="/Account/SignUp" class="button green">
-            Sign Up
-        </a>
-    
+    <a asp-controller="Account" asp-action="SignUp" class="button green">
+        Sign Up
+    </a>
 
 </div>

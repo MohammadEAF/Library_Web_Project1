@@ -61,15 +61,17 @@
         background-color: whitesmoke;
     }
 
-    .borrow-button {
+    .borrow-btn {
         background-color: green;
         color: white;
         padding: 8px 15px;
-        text-decoration: none;
+        border: none;
         border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
     }
 
-        .borrow-button:hover {
+        .borrow-btn:hover {
             opacity: 0.9;
         }
 
@@ -96,7 +98,8 @@
 
     <h3>Search By Title</h3>
 
-    <form action="/Book/SearchByTitle" class="search-form">
+    <form asp-controller="Book" asp-action="SearchByTitle"
+          method="get" class="search-form">
 
         <input type="text" name="title" />
 
@@ -106,7 +109,8 @@
 
     <h3>Search By Author</h3>
 
-    <form action="/Book/SearchByAuthor" class="search-form">
+    <form asp-controller="Book" asp-action="SearchByAuthor"
+          method="get" class="search-form">
 
         <input type="text" name="author" />
 
@@ -133,10 +137,10 @@
                 <td>@book.Author</td>
 
                 <td>
-                    <a href="/Borrow/BorrowBook/@book.Id"
-                       class="borrow-button">
-                        Borrow
-                    </a>
+                    <form asp-controller="Borrow" asp-action="BorrowBook"
+                          asp-route-id="@book.Id" method="post">
+                        <button type="submit" class="borrow-btn">Borrow</button>
+                    </form>
                 </td>
 
             </tr>
@@ -150,4 +154,4 @@
         Back to Profile
     </a>
 
-</div> 
+</div>

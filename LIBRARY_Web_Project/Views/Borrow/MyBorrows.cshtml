@@ -52,15 +52,17 @@
         font-weight: bold;
     }
 
-    .return-button {
+    .return-btn {
         background-color: orange;
         color: white;
         padding: 8px 15px;
-        text-decoration: none;
+        border: none;
         border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
     }
 
-        .return-button:hover {
+        .return-btn:hover {
             opacity: 0.9;
         }
 
@@ -134,12 +136,10 @@
                 <td>
                     @if (!item.IsReturned)
                     {
-                        <a asp-controller="Borrow"
-                           asp-action="ReturnBook"
-                           asp-route-id="@item.Id"
-                           class="return-button">
-                            Return
-                        </a>
+                        <form asp-controller="Borrow" asp-action="ReturnBook"
+                              asp-route-id="@item.Id" method="post">
+                            <button type="submit" class="return-btn">Return</button>
+                        </form>
                     }
                 </td>
 

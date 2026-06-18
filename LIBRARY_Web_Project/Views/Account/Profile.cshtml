@@ -47,10 +47,6 @@
         background-color: purple;
     }
 
-    .red {
-        background-color: red;
-    }
-
     .button:hover {
         opacity: 0.9;
     }
@@ -60,6 +56,26 @@
         height: 50px;
         margin-bottom: 10px;
     }
+
+    .logout-form {
+        margin: 15px auto;
+        width: 220px;
+    }
+
+    .logout-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: red;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        .logout-btn:hover {
+            opacity: 0.9;
+        }
 </style>
 
 <div class="container">
@@ -92,9 +108,9 @@
         Change Password
     </a>
 
-    <a asp-controller="Account" asp-action="Logout"
-       class="button red">
-        Logout
-    </a>
+    <form asp-controller="Account" asp-action="Logout"
+          method="post" class="logout-form">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
 
 </div>

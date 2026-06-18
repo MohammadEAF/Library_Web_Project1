@@ -13,12 +13,13 @@ namespace LIBRARY_Web_Project.Controllers
             _context = context;
         }
 
+        [HttpPost]
         public IActionResult BorrowBook(int id)
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
 
             if (userId == null)
-                return View("Login");
+                return RedirectToAction("Login", "Account");
 
             var userBorrowed = _context.Borrows
                 .FirstOrDefault(b =>
@@ -42,7 +43,7 @@ namespace LIBRARY_Web_Project.Controllers
             if (exist != null)
             {
                 ViewBag.Message = "This book is already borrowed";
-                return View("BookList", _context.Books.ToList());
+                return RedirectToAction("BookList", "Book");
             }
 
             _context.Borrows.Add(new Borrow
@@ -68,7 +69,7 @@ namespace LIBRARY_Web_Project.Controllers
             int? userId = HttpContext.Session.GetInt32("UserId");
 
             if (userId == null)
-                return View("Login");
+                return RedirectToAction("Login", "Account");
 
             return View(_context.Borrows
                 .Include(b => b.Book)
@@ -76,12 +77,13 @@ namespace LIBRARY_Web_Project.Controllers
                 .ToList());
         }
 
+        [HttpPost]
         public IActionResult ReturnBook(int id)
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
 
             if (userId == null)
-                return View("Login");
+                return RedirectToAction("Login", "Account");
 
             var borrow = _context.Borrows
                 .FirstOrDefault(b => b.Id == id && b.UserId == userId);
